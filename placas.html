@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pack « Il manque 1 » · PadelPlay</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@500;600;700;800&display=swap">
+<style>
+:root{--navy:#0A2233;--deep:#061823;--card:#0F2E42;--turq:#1FC8B8;--ball:#D9F23B;--muted:#A7BCCB;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--deep);color:#fff;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.45}
+.top{background:linear-gradient(160deg,var(--navy),var(--deep));padding:16px 16px 12px;text-align:center;border-bottom:1px solid var(--line)}
+.top h1{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:30px;margin:0;text-transform:uppercase;letter-spacing:.01em}
+.top h1 span{color:var(--ball)}
+.top p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.wrap{max-width:980px;margin:0 auto;padding:14px}
+.steps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 12px;font-size:12.5px;color:var(--muted)}
+.steps b{color:var(--ball)}
+.gallery{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory}
+.thumb{flex:none;border:2px solid transparent;border-radius:12px;padding:0;background:none;cursor:pointer;scroll-snap-align:start;position:relative}
+.thumb canvas{display:block;border-radius:10px;width:84px;height:auto}
+.thumb.on{border-color:var(--ball)}
+.thumb small{display:block;font-size:10.5px;color:var(--muted);text-align:center;margin-top:3px;width:84px}
+.main{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:760px){.main{grid-template-columns:minmax(0,380px) 1fr;align-items:start}}
+.prev{position:sticky;top:8px;align-self:start}
+.prev canvas{width:100%;height:auto;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.45);display:block;background:#000}
+@media(max-width:759px){.prev{position:relative;top:0}.prev canvas{max-width:300px;margin:0 auto}}
+.form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.form h2{font-family:"Barlow Condensed",sans-serif;font-size:24px;margin:0 0 4px;text-transform:uppercase}
+.form .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+label{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px}
+input[type=text],textarea{width:100%;border:1px solid rgba(255,255,255,.18);background:var(--deep);color:#fff;border-radius:10px;padding:11px 12px;font:inherit;font-size:16px}
+textarea{resize:vertical;min-height:52px}
+input:focus,textarea:focus{outline:2px solid var(--turq);border-color:transparent}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.check{display:flex;gap:8px;align-items:center;margin:14px 0 0;font-size:13.5px;color:#DCE7EE;text-transform:none;letter-spacing:0;font-weight:500}
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.logo{border:1.5px dashed rgba(255,255,255,.3);border-radius:10px;height:70px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);cursor:pointer;position:relative;overflow:hidden;text-align:center;padding:4px}
+.logo img{max-width:100%;max-height:100%}
+.logo input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.btns{display:grid;gap:10px;margin-top:16px}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:15px;font:800 16px Inter,sans-serif;cursor:pointer;text-align:center;text-decoration:none}
+.btn.share{background:linear-gradient(135deg,#E8FA6A,var(--ball));color:var(--deep)}
+.btn.dl{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.note{font-size:12.5px;color:var(--muted);margin:10px 0 0;text-align:center}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:var(--deep);padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+[hidden]{display:none!important}
+.foot{text-align:center;color:#6F8797;font-size:11.5px;padding:18px 0 26px}
+</style>
+</head>
+<body>
+<a href="./" style="position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;z-index:50;background:#0A2233;color:#fff;border-radius:999px;padding:8px 14px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)">← App</a>
+<header class="top"><h1>PACK <span>« IL MANQUE 1 »</span></h1><p>15 visuels pour ton statut : choisis, remplis et partage</p></header>
+<div class="wrap">
+  <div class="steps"><span><b>1.</b> Choisis le design</span>·<span><b>2.</b> Remplis les infos</span>·<span><b>3.</b> Partage-le ou télécharge-le</span></div>
+  <div class="gallery" id="gallery"></div>
+  <div class="main">
+    <div class="prev"><canvas id="cv"></canvas></div>
+    <div class="form">
+      <h2 id="fname"></h2>
+      <p class="hint">Écris et regarde l’image changer. Ce que tu remplis reste enregistré sur ce téléphone pour la prochaine fois.</p>
+      <div id="fields"></div>
+      <label class="check"><input type="checkbox" id="brand"> Afficher le logo PadelPlay en bas</label>
+      <div class="btns">
+        <button class="btn share" id="share">Partager (WhatsApp, Instagram…)</button>
+        <button class="btn dl" id="dl">Télécharger l’image</button>
+      </div>
+      <p class="note">Sur le téléphone, « Partager » te permet de la publier directement en statut ou en story. Si l’option n’apparaît pas, touche « Télécharger » et publie-la depuis ta galerie.</p>
+    </div>
+  </div>
+  <p class="foot">Outil inclus avec ton achat PadelPlay · Ne partage pas ce lien</p>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script>
+(function(){
+var MODE='placas';
+var C={navy:'#0A2233',deep:'#061823',turq:'#1FC8B8',ball:'#D9F23B',coral:'#FF6B5B',white:'#FFFFFF',dark:'#061823'};
+var THEMES={
+  navy:{bg:function(x,w,h){var g=x.createRadialGradient(w*.8,0,0,w*.8,0,h*.9);g.addColorStop(0,'#14475F');g.addColorStop(.45,C.navy);g.addColorStop(1,C.deep);return g;},fg:'#fff',acc:C.ball,kickBg:C.ball,kickFg:C.dark,lineC:'rgba(255,255,255,.55)',deco:'rgba(255,255,255,.10)'},
+  turq:{bg:function(x,w,h){var g=x.createLinearGradient(0,0,w*.3,h);g.addColorStop(0,'#24D5C4');g.addColorStop(1,'#0F9E92');return g;},fg:C.dark,acc:'#fff',kickBg:C.dark,kickFg:C.ball,lineC:'rgba(6,24,35,.5)',deco:'rgba(6,24,35,.10)'},
+  ball:{bg:function(x,w,h){var g=x.createLinearGradient(0,0,w*.3,h);g.addColorStop(0,'#E4F75A');g.addColorStop(1,'#C4DE1F');return g;},fg:C.dark,acc:'#0E7E74',kickBg:C.dark,kickFg:C.ball,lineC:'rgba(6,24,35,.5)',deco:'rgba(6,24,35,.10)'},
+  coral:{bg:function(x,w,h){var g=x.createLinearGradient(0,0,w*.3,h);g.addColorStop(0,'#FF7A6B');g.addColorStop(1,'#E2483A');return g;},fg:'#fff',acc:C.dark,kickBg:C.ball,kickFg:C.dark,lineC:'rgba(255,255,255,.6)',deco:'rgba(255,255,255,.12)'}
+};
+/* Plantillas. f = campos {k,l,d}; t = título [texto, acento?]; tipo: campos | semana | podio | logos */
+var PLACAS=[
+ {id:'falta1',n:'Il manque 1 aujourd’hui',th:'navy',kick:'MATCH DU JOUR',t:[['IL MANQUE',0],['1',1]],ts:330,sub:'Tu viens ? On joue aujourd’hui.',f:[{k:'hora',l:'Heure',d:'21:00'},{k:'club',l:'Club',d:'Club Central'},{k:'cat',l:'Niveau',d:'Niv. 6'}],cta:'Réponds à ce statut',ic:'↑'},
+ {id:'faltan2',n:'Il manque 2 aujourd’hui',th:'turq',kick:'MATCH DU JOUR',t:[['IL MANQUE',0],['2',1]],ts:330,sub:'Viens avec ton/ta partenaire et jouez ensemble.',f:[{k:'hora',l:'Heure',d:'20:00'},{k:'club',l:'Club',d:'Club Central'},{k:'cat',l:'Niveau',d:'Niv. 5'}],cta:'Écris-moi vite',ic:'↑'},
+ {id:'manana',n:'Il manque 1 demain',th:'navy',kick:'POUR DEMAIN',t:[['IL MANQUE 1',0],['DEMAIN',1]],ts:230,sub:'Réserve ta place aujourd’hui et demain tu n’as plus qu’à jouer.',f:[{k:'hora',l:'Heure',d:'19:30'},{k:'club',l:'Club',d:'Club Central'},{k:'cat',l:'Niveau',d:'Niv. 7'}],cta:'Réponds-moi',ic:'↑'},
+ {id:'ultimo',n:'Dernière place',th:'coral',kick:'ATTENTION',t:[['DERNIÈRE',0],['PLACE',0]],ts:230,sub:'Le premier qui répond joue.',f:[{k:'dia',l:'Jour et heure',d:'Jeudi 21:00'},{k:'club',l:'Club',d:'Club Central'}],cta:'Qui est partant ?',ic:'↑'},
+ {id:'libero',n:'Une place s’est libérée',th:'ball',kick:'NOUVEAU',t:[['UNE PLACE',0],['SE LIBÈRE',0]],ts:210,sub:'Quelqu’un ne peut pas venir et le créneau se libère.',f:[{k:'dia',l:'Jour et heure',d:'Samedi 10:00'},{k:'club',l:'Club · niveau',d:'Club Central · niv. 6'}],cta:'Réponds-moi et elle est à toi',ic:'↑'},
+ {id:'semana',n:'Places libres de la semaine',th:'navy',kick:'CETTE SEMAINE',t:[['PLACES',0],['LIBRES',1]],ts:170,tipo:'semana',f:[{k:'lun',l:'Lun',d:''},{k:'mar',l:'Mar',d:'21:00 · niv. 6 · il manque 1'},{k:'mie',l:'Mer',d:''},{k:'jue',l:'Jeu',d:'20:00 · niv. 5 · il manque 2'},{k:'vie',l:'Ven',d:''},{k:'sab',l:'Sam',d:'10:00 · niv. 7 · il manque 1'},{k:'dom',l:'Dim',d:''}],cta:'Choisis ton jour et écris-moi',ic:'↑'},
+ {id:'turno',n:'Créneau fixe disponible',th:'turq',kick:'CHAQUE SEMAINE',t:[['CRÉNEAU FIXE',0],['DISPONIBLE',1]],ts:190,sub:'Même jour, même heure, même groupe. Sans redemander ta place chaque semaine.',f:[{k:'dia',l:'Jour et heure',d:'Mardi 20:00'},{k:'club',l:'Club',d:'Club Central'},{k:'cat',l:'Niveau',d:'Niv. 6'}],cta:'Je veux le créneau',ic:'↑'},
+ {id:'americano',n:'Americano : inscriptions',th:'navy',kick:'TOURNOI',t:[['AMERICANO',0],['INSCRIPTIONS',1],['OUVERTES',1]],ts:170,sub:'Tu changes de partenaire, tu joues tous les matchs et celui qui marque le plus de points gagne.',f:[{k:'dia',l:'Jour et heure',d:'Samedi 17:00'},{k:'club',l:'Club',d:'Club Central'},{k:'cupo',l:'Places',d:'16 joueurs'}],cta:'Inscris-toi en répondant',ic:'↑'},
+ {id:'cupos',n:'Americano : dernières places',th:'coral',kick:'AMERICANO',t:[['DERNIÈRES',0],['PLACES',0]],ts:230,sub:'Il reste peu de places pour l’americano.',f:[{k:'quedan',l:'Il reste',d:'4 places'},{k:'dia',l:'Jour et heure',d:'Samedi 17:00'},{k:'club',l:'Club',d:'Club Central'}],cta:'Réserve la tienne',ic:'↑'},
+ {id:'resultado',n:'Résultat de l’americano',th:'ball',kick:'RÉSULTAT',t:[['VOILÀ COMMENT',0],['S’EST FINI L’AMERICANO',0]],ts:170,tipo:'podio',sub:'Merci à tous ! Le prochain arrive bientôt.',f:[{k:'p1',l:'1re place',d:'Hugo Bernard'},{k:'p2',l:'2e place',d:'Lucas Petit'},{k:'p3',l:'3e place',d:'Chloé Moreau'}]},
+ {id:'campeones',n:'Champions',th:'navy',kick:'CHAMPIONS',t:[['BIEN',0],['JOUÉ !',1]],ts:250,sub:'Bravo aux gagnants du jour. Qui les battra la prochaine fois ?',f:[{k:'pareja',l:'Paire championne',d:'Léa et Camille'},{k:'torneo',l:'Tournoi · date',d:'Americano du samedi · 6/12'}],cta:'Inscris-toi au prochain',ic:'↑'},
+ {id:'liga',n:'Ligue du mois',th:'turq',kick:'LIGUE DU MOIS',t:[['LE CLASSEMENT',0],['DE LA LIGUE',0]],ts:230,tipo:'podio',sub:'Marque des points en jouant et ne rate rien : chaque désistement coûte des points.',f:[{k:'p1',l:'1re place',d:'Thomas Leroy'},{k:'p2',l:'2e place',d:'Hugo Bernard'},{k:'p3',l:'3e place',d:'Lucas Petit'}]},
+ {id:'lluvia',n:'Annulé pour cause de pluie',th:'navy',kick:'INFO',t:[['ANNULÉ',0],['À CAUSE DE LA PLUIE',1]],ts:190,sub:'On ne joue pas. Je t’envoie la nouvelle date en privé.',f:[{k:'partido',l:'Match de',d:'Aujourd’hui 21:00 · Club Central'},{k:'nueva',l:'Nouvelle date',d:'À confirmer'}],cta:'Personne ne perd sa place',ic:'✓'},
+ {id:'grupo',n:'Nouveau groupe',th:'ball',kick:'NOUVEAU GROUPE',t:[['ON LANCE',0],['UN NOUVEAU',0],['GROUPE',0]],ts:190,sub:'Des matchs équilibrés, à ton niveau, chaque semaine.',f:[{k:'cat',l:'Niveau',d:'Niv. 7'},{k:'dias',l:'Jours et horaire',d:'Mardi et jeudi, le soir'}],cta:'Écris-moi pour nous rejoindre',ic:'↑'},
+ {id:'confirma',n:'Confirme ta place',th:'coral',kick:'RAPPEL',t:[['CONFIRME',0],['TA PLACE',0]],ts:220,sub:'Si tu ne confirmes pas à temps, je donne ta place au suivant sur la liste.',f:[{k:'partido',l:'Match de',d:'Jeudi 21:00'},{k:'antes',l:'Confirmer avant',d:'Demain 12:00'}],cta:'Réponds-moi « je viens »',ic:'✓'}
+];
+var FLYERS=[
+ {id:'anuncio',n:'Annonce du tournoi',th:'navy',kick:'TOURNOI DE PADEL',tit:'Coupe du Printemps',ts:140,sub:'Paires par niveau · Lots · Bonne ambiance',tipo:'grilla',f:[{k:'fecha',l:'Date',d:'Sam 14/12'},{k:'hora',l:'Heure',d:'10:00'},{k:'club',l:'Club',d:'Club Central'},{k:'cats',l:'Niveaux',d:'Niv. 5, 6 et 7'},{k:'insc',l:'Inscription',d:'Par paire'},{k:'cupo',l:'Places',d:'16 paires'}],cta:'Inscris-toi par WhatsApp',tel:'11 2345 6789'},
+ {id:'sponsors',n:'Sponsors',th:'turq',kick:'MERCI',t:[['NOS',0],['SPONSORS',1]],ts:160,tipo:'logos',sub:'Ce tournoi existe grâce à eux.',f:[{k:'torneo',l:'Tournoi · date',d:'Coupe du Printemps · 14/12'}]},
+ {id:'campeones',n:'Champions du tournoi',th:'ball',kick:'CHAMPIONS',t:[['VOILÀ COMMENT',0],['S’EST FINI LE TOURNOI',0]],ts:150,tipo:'podio',sub:'Merci à tous ! La prochaine édition arrive bientôt.',f:[{k:'p1',l:'1re place',d:'Léa et Camille'},{k:'p2',l:'2e place',d:'Hugo et Lucas'},{k:'p3',l:'3e place',d:'Chloé et Emma'}]}
+];
+var LIST=MODE==='flyers'?FLYERS:PLACAS, W=1080, H=MODE==='flyers'?1350:1920, P=64;
+var KEY='padelplay-editor-'+MODE, store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+var logos=[];var cur=0;
+function val(t,k,d){var s=store[t.id]||{};return s[k]!=null?s[k]:d;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+var DF='"Barlow Condensed","Arial Narrow",sans-serif',BF='Inter,system-ui,sans-serif';
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();}
+function fit(x,t,font,size,max,min){var s=size;do{x.font=font.replace('S',s);if(x.measureText(t).width<=max)return s;s-=4;}while(s>(min||20));return s;}
+function wrap(x,t,max){var w=String(t).split(/\s+/),out=[],l='';w.forEach(function(p){var tt=l?l+' '+p:p;if(x.measureText(tt).width>max&&l){out.push(l);l=p;}else l=tt;});if(l)out.push(l);return out;}
+function draw(cv,t,scale,small){
+  var x=cv.getContext('2d');cv.width=W*scale;cv.height=H*scale;x.setTransform(scale,0,0,scale,0,0);
+  var T=THEMES[t.th];x.fillStyle=T.bg(x,W,H);x.fillRect(0,0,W,H);
+  // cancha decorativa
+  x.save();x.translate(W-150,H*.36);x.rotate(-.21);x.strokeStyle=T.deco;x.lineWidth=12;x.strokeRect(-260,-420,600,940);x.beginPath();x.moveTo(-260,50);x.lineTo(340,50);x.stroke();x.beginPath();x.moveTo(40,-200);x.lineTo(40,300);x.stroke();x.restore();
+  var y=P+40;
+  // pastilla
+  var kick=val(t,'kick',t.kick).toUpperCase();x.font='700 34px '+BF;var kw=x.measureText(kick).width+56;
+  x.fillStyle=T.kickBg;rr(x,P,y,kw,68,34);x.fill();x.fillStyle=T.kickFg;x.textBaseline='middle';x.fillText(kick,P+28,y+35);x.textBaseline='alphabetic';
+  y+=68+40;
+  // título
+  var lines=t.t;if(t.tit!=null){var nm=val(t,'tit',t.tit).toUpperCase();x.font='800 '+t.ts+'px '+DF;var ws=wrap(x,nm,W-2*P);if(ws.length===1){var wd=nm.split(/\s+/);if(wd.length>1){var h=Math.ceil(wd.length/2);ws=[wd.slice(0,h).join(' '),wd.slice(h).join(' ')];}}lines=ws.map(function(s,i){return[s,i===ws.length-1&&ws.length>1?1:0];});}
+  var ts=t.ts;lines.forEach(function(l){ts=Math.min(ts,fit(x,l[0],'800 Spx '+DF,t.ts,W-2*P,60));});
+  lines.forEach(function(l){y+=ts*.9;x.font='800 '+ts+'px '+DF;x.fillStyle=l[1]?T.acc:T.fg;x.fillText(l[0],P,y);});
+  y+=30;
+  // frase
+  var sub=t.sub!=null?val(t,'sub',t.sub):'';
+  if(sub&&t.tipo!=='podio'){var sf=H<1500?40:46;x.font='600 '+sf+'px '+BF;x.fillStyle=T.fg;wrap(x,sub,W-2*P).forEach(function(s){y+=sf*1.26;x.fillText(s,P,y);});y+=H<1500?34:20;}
+  var bottom=H-P-(val(t,'brand','')?60:20);
+  var ctaH=t.cta?110:0, tel=t.tel!=null?val(t,'tel',t.tel):'';
+  if(t.tipo==='semana'){
+    var rows=t.f, rh=Math.min(110,(bottom-ctaH-y-20)/rows.length);
+    rows.forEach(function(f,i){var yy=y+i*rh;x.font='800 64px '+DF;x.fillStyle=T.fg;x.fillText(f.l.toUpperCase(),P,yy+rh*.68);
+      var v=val(t,f.k,f.d);x.strokeStyle=T.lineC;x.lineWidth=4;x.setLineDash(v?[]:[14,12]);rr(x,P+170,yy+10,W-2*P-170,rh-22,18);x.stroke();x.setLineDash([]);
+      if(v){x.font='700 46px '+BF;x.fillStyle=T.fg;x.fillText(fitTxt(x,v,W-2*P-210),P+196,yy+rh*.62);}});
+  }else if(t.tipo==='podio'){
+    var med=['#D4AF37','#FFFFFF','#C07A45'];y+=20;
+    t.f.forEach(function(f,i){var yy=y+i*170;x.fillStyle=med[i];x.beginPath();x.arc(P+70,yy+70,70,0,7);x.fill();x.fillStyle=i===2?'#fff':C.dark;x.font='800 90px '+DF;x.textAlign='center';x.fillText(String(i+1),P+70,yy+102);x.textAlign='left';
+      x.strokeStyle=T.lineC;x.lineWidth=5;x.beginPath();x.moveTo(P+170,yy+120);x.lineTo(W-P,yy+120);x.stroke();
+      var v=val(t,f.k,f.d);x.fillStyle=T.fg;x.font='800 '+fit(x,v.toUpperCase(),'800 Spx '+DF,76,W-2*P-180,40)+'px '+DF;x.fillText(v.toUpperCase(),P+176,yy+100);});
+    if(sub){x.font='600 44px '+BF;x.fillStyle=T.fg;var sl=wrap(x,sub,W-2*P);var sy=bottom-sl.length*56+30;sl.forEach(function(s,i){x.fillText(s,P,sy+i*56);});}
+  }else if(t.tipo==='logos'){
+    var gw=(W-2*P-40)/3,gh=gw*.62;y+=10;
+    for(var i=0;i<6;i++){var gx=P+(i%3)*(gw+20),gy=y+Math.floor(i/3)*(gh+20);x.fillStyle='rgba(255,255,255,.92)';rr(x,gx,gy,gw,gh,22);x.fill();
+      var im=logos[i];if(im){var r=Math.min((gw-40)/im.width,(gh-40)/im.height);x.drawImage(im,gx+(gw-im.width*r)/2,gy+(gh-im.height*r)/2,im.width*r,im.height*r);}else{x.fillStyle='rgba(6,24,35,.35)';x.font='700 30px '+BF;x.textAlign='center';x.fillText('LOGO',gx+gw/2,gy+gh/2+10);x.textAlign='left';}}
+    var f=t.f[0];x.strokeStyle=T.lineC;x.lineWidth=4;x.beginPath();x.moveTo(P,bottom-20);x.lineTo(W-P,bottom-20);x.stroke();x.font='700 44px '+BF;x.fillStyle=T.fg;x.fillText(fitTxt(x,val(t,f.k,f.d),W-2*P),P,bottom-40);
+  }else{
+    // campos
+    var fs=t.f, cols=t.tipo==='grilla'?2:1, fh=t.tipo==='grilla'?150:178, rowsN=Math.ceil(fs.length/cols);
+    var fy=bottom-ctaH-(tel?70:0)-rowsN*fh-10;fy=Math.max(fy,y);
+    var cw=(W-2*P-(cols-1)*40)/cols;
+    fs.forEach(function(f,i){var cx=P+(i%cols)*(cw+40),cy=fy+Math.floor(i/cols)*fh;
+      x.font='700 '+(cols>1?28:32)+'px '+BF;x.fillStyle=T.fg;x.globalAlpha=.8;x.fillText(f.l.toUpperCase(),cx,cy+36);x.globalAlpha=1;
+      var v=val(t,f.k,f.d);x.font='800 '+fit(x,v,'800 Spx '+BF,cols>1?60:76,cw,30)+'px '+BF;x.fillText(v,cx,cy+(cols>1?106:120));
+      x.strokeStyle=T.lineC;x.lineWidth=4;var ly=cy+(cols>1?126:142);x.beginPath();x.moveTo(cx,ly);x.lineTo(cx+cw,ly);x.stroke();});
+  }
+  if(t.cta){var cta=val(t,'cta',t.cta);var cy2=bottom-ctaH+(tel?-50:0)+20;
+    x.fillStyle=t.th==='turq'||t.th==='ball'?C.dark:C.ball;x.beginPath();x.arc(P+46,cy2+46,46,0,7);x.fill();
+    x.fillStyle=t.th==='turq'||t.th==='ball'?C.ball:C.dark;x.font='800 56px '+BF;x.textAlign='center';x.fillText(t.ic||'↑',P+46,cy2+66);x.textAlign='left';
+    x.fillStyle=T.fg;var cs=fit(x,cta.toUpperCase(),'800 Spx '+DF,64,W-2*P-120,36);x.font='800 '+cs+'px '+DF;x.fillText(cta.toUpperCase(),P+116,cy2+68);
+    if(tel){x.font='800 64px '+DF;x.fillStyle=T.acc;x.fillText(tel,P,cy2+160);}}
+  if(val(t,'brand','')){x.font='800 30px '+DF;x.fillStyle=T.fg;x.globalAlpha=.55;x.fillText('PADELPLAY',P,H-P+6);x.globalAlpha=1;}
+}
+function fitTxt(x,t,max){if(x.measureText(t).width<=max)return t;while(t.length>1&&x.measureText(t+'…').width>max)t=t.slice(0,-1);return t+'…';}
+var cv=document.getElementById('cv'),gal=document.getElementById('gallery'),fields=document.getElementById('fields');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function input(k,l,v,area){return '<label for="f-'+k+'">'+esc(l)+'</label>'+(area?'<textarea id="f-'+k+'" data-k="'+k+'" rows="2">'+esc(v)+'</textarea>':'<input type="text" id="f-'+k+'" data-k="'+k+'" value="'+esc(v)+'">');}
+function form(){var t=LIST[cur],h='';document.getElementById('fname').textContent=t.n;
+  h+=input('kick','Texte du haut',val(t,'kick',t.kick));
+  if(t.tit!=null)h+=input('tit','Nom du tournoi',val(t,'tit',t.tit));
+  if(t.sub!=null)h+=input('sub','Phrase',val(t,'sub',t.sub),true);
+  if(t.tipo==='grilla'){h+='<div class="row2">'+t.f.map(function(f){return '<div>'+input(f.k,f.l,val(t,f.k,f.d))+'</div>';}).join('')+'</div>';}
+  else t.f.forEach(function(f){h+=input(f.k,f.l+(t.tipo==='semana'?' (vide = pas de place)':''),val(t,f.k,f.d));});
+  if(t.tipo==='logos'){h+='<label>Logos des sponsors (touche pour ajouter)</label><div class="logos">'+[0,1,2,3,4,5].map(function(i){return '<div class="logo">'+(logos[i]?'<img src="'+logos[i].src+'">':'+ Logo '+(i+1))+'<input type="file" accept="image/*" data-logo="'+i+'"></div>';}).join('')+'</div>';}
+  if(t.cta)h+=input('cta','Appel à l’action',val(t,'cta',t.cta));
+  if(t.tel!=null)h+=input('tel','Ton WhatsApp (facultatif)',val(t,'tel',t.tel));
+  fields.innerHTML=h;document.getElementById('brand').checked=!!val(t,'brand','');}
+function thumbs(){gal.innerHTML='';LIST.forEach(function(t,i){var b=document.createElement('button');b.className='thumb'+(i===cur?' on':'');b.type='button';var c=document.createElement('canvas');draw(c,t,84/W);b.appendChild(c);var s=document.createElement('small');s.textContent=t.n;b.appendChild(s);b.onclick=function(){cur=i;thumbs();form();render();};gal.appendChild(b);});}
+var lastBlob=null,rt;function render(){draw(cv,LIST[cur],1);lastBlob=null;clearTimeout(rt);rt=setTimeout(function(){cv.toBlob(function(b){lastBlob=b;},'image/png');},250);}
+fields.addEventListener('input',function(e){var k=e.target.getAttribute('data-k');if(!k)return;var t=LIST[cur];store[t.id]=store[t.id]||{};store[t.id][k]=e.target.value;save();render();});
+fields.addEventListener('change',function(e){var i=e.target.getAttribute('data-logo');if(i==null||!e.target.files[0])return;var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){logos[+i]=im;form();render();};im.src=fr.result;};fr.readAsDataURL(e.target.files[0]);});
+document.getElementById('brand').addEventListener('change',function(e){var t=LIST[cur];store[t.id]=store[t.id]||{};store[t.id].brand=e.target.checked?'1':'';save();render();});
+function toast(m){var el=document.getElementById('toast');el.textContent=m;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){el.hidden=true;},3000);}
+function blob(cb){cv.toBlob(cb,'image/png');}
+function fname(){return 'padelplay-'+LIST[cur].id+'.png';}
+document.getElementById('dl').onclick=function(){blob(function(b){var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fname();document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);toast('Imagen descargada');});};
+document.getElementById('share').onclick=function(){if(!lastBlob){toast('Un segundo, se está preparando la imagen…');return;}var f=new File([lastBlob],fname(),{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});}
+  else{toast('Tu navegador no permite compartir: se descarga la imagen');document.getElementById('dl').click();}};
+var go=function(){if(location.hash==='#todas'){document.body.innerHTML='';var cols=MODE==='flyers'?3:5,s=0.3,g=document.createElement('canvas');g.width=cols*(W*s+10);g.height=Math.ceil(LIST.length/cols)*(H*s+10);var gx=g.getContext('2d');gx.fillStyle='#777';gx.fillRect(0,0,g.width,g.height);LIST.forEach(function(t,i){var c=document.createElement('canvas');draw(c,t,s);gx.drawImage(c,(i%cols)*(W*s+10),Math.floor(i/cols)*(H*s+10));});g.style.display='block';document.body.style.margin='0';document.body.appendChild(g);return;}thumbs();form();render();};
+if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('800 100px "Barlow Condensed"'),document.fonts.load('700 40px Inter'),document.fonts.load('800 40px Inter'),document.fonts.load('600 40px Inter')]).then(go,go);}else go();
+})();
+</script>
+</body>
+</html>
